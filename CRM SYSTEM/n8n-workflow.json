@@ -1,0 +1,14 @@
+{
+  "name": "Namaa CRM Events",
+  "nodes": [
+    {"parameters":{"httpMethod":"POST","path":"crm-events","responseMode":"onReceived","options":{}},"id":"e5e80ae5-6fe6-41ba-bb57-0b78a83846fd","name":"CRM Webhook","type":"n8n-nodes-base.webhook","typeVersion":2,"position":[-240,0],"webhookId":"namaa-crm-events"},
+    {"parameters":{"assignments":{"assignments":[{"id":"f48eadb9-01b2-4f34-8331-e38ad97cfe04","name":"event","value":"={{ $json.body.event }}","type":"string"},{"id":"0e5b0668-b2da-4b13-a431-a378660ace77","name":"entity","value":"={{ $json.body.data }}","type":"object"},{"id":"db193882-7b63-479c-8d77-968d37b622a5","name":"receivedAt","value":"={{ $now.toISO() }}","type":"string"}]},"options":{}},"id":"a37ea5c7-edba-4094-b5b4-6c7ab8f70acd","name":"Normalize CRM Event","type":"n8n-nodes-base.set","typeVersion":3.4,"position":[0,0]},
+    {"parameters":{"content":"Add your own actions after this point: send an email, create a task, notify a channel, or update another system.","height":140,"width":300},"id":"f6511fc9-2238-46c2-bd7e-8f2db2df1109","name":"Next: add business actions","type":"n8n-nodes-base.stickyNote","typeVersion":1,"position":[260,-80]}
+  ],
+  "connections":{"CRM Webhook":{"main":[[{"node":"Normalize CRM Event","type":"main","index":0}]]}},
+  "active":false,
+  "settings":{"executionOrder":"v1"},
+  "versionId":"e6ca131d-b8df-427e-9e51-e9bc7786bff5",
+  "meta":{"templateCredsSetupCompleted":true},
+  "tags":[]
+}
